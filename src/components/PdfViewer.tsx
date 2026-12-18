@@ -68,7 +68,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({ url, isOpen, onClose, title = 'Do
           {/* PDF Frame */}
           <div className="flex-1 bg-[#2b2b2b] relative group">
             <iframe
-              src={`https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`}
+              src={url.startsWith('/') ? url : `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`}
               className="w-full h-full border-none bg-white"
               title="PDF Viewer"
             />

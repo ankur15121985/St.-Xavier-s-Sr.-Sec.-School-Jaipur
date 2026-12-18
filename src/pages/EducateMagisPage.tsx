@@ -61,12 +61,12 @@ const EducateMagisPage = ({ data }: { data: AppData }) => {
                   </p>
                 </div>
                 <div className="w-full md:w-1/3 shrink-0">
-                   <div className="relative h-64 w-full rounded-2xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+                   <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 bg-slate-950">
                       <Image 
-                        src="/WhatsApp Image 2026-08-06 at 8.18.3AM.jpeg" 
+                        src="/assets/aistudio/WhatsApp_Image_2026-08-06_at_8.18.3AM_c679d1c0.jpeg" 
                         alt="St. Xavier's Students participating in Educate Magis" 
                         fill
-                        className="object-cover"
+                        className="object-cover object-top"
                         referrerPolicy="no-referrer"
                       />
                    </div>
@@ -135,11 +135,11 @@ const EducateMagisPage = ({ data }: { data: AppData }) => {
 
             {/* Image Grid 1 */}
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="relative h-80 rounded-3xl overflow-hidden shadow-lg">
-                <Image src="/WhatsApp Image 2026-08-01 AM.jpeg" alt="Global Classroom" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="relative h-96 rounded-3xl overflow-hidden shadow-lg bg-slate-950">
+                <Image src="/assets/aistudio/WhatsApp_Image_2026-08-01_AM_0a31036a.jpeg" alt="Global Classroom" fill className="object-contain" referrerPolicy="no-referrer" />
               </div>
-              <div className="relative h-80 rounded-3xl overflow-hidden shadow-lg">
-                <Image src="/WhatsApp Image 2026-08-06 at 8.18.58 AM.jpeg" alt="Students Collaborating" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="relative h-96 rounded-3xl overflow-hidden shadow-lg bg-slate-950">
+                <Image src="/assets/aistudio/WhatsApp_Image_2026-08-06_at_8.18.58_AM_79196b63.jpeg" alt="Students Collaborating" fill className="object-contain" referrerPolicy="no-referrer" />
               </div>
             </div>
 
@@ -178,8 +178,8 @@ const EducateMagisPage = ({ data }: { data: AppData }) => {
                   Throughout the academic year, our students enthusiastically engage in international virtual collaborations with partner schools in <strong>Italy, Spain, Chile, Australia, and Ireland</strong>. These interactions provide unique opportunities for students to share their culture, traditions, languages, values, and ideas while learning from their peers across the globe.
                 </p>
               </div>
-              <div className="w-full md:w-2/5 relative h-96 rounded-3xl overflow-hidden shadow-2xl">
-                 <Image src="/WhatsApp Image 2026-08-06 at 829 AM.jpeg" alt="Global Partnership" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="w-full md:w-2/5 relative h-80 rounded-3xl overflow-hidden shadow-2xl">
+                 <Image src="/assets/aistudio/WhatsApp_Image_2026-08-06_at_829_AM_d263d9e5.jpeg" alt="Global Partnership" fill className="object-cover object-top" referrerPolicy="no-referrer" />
               </div>
             </motion.section>
 
@@ -220,14 +220,14 @@ const EducateMagisPage = ({ data }: { data: AppData }) => {
 
             {/* Image Grid 2 */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="relative h-64 rounded-2xl overflow-hidden">
-                <Image src="/WhatsApp Image 2026-40 AM.jpeg" alt="Global Session" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="relative h-80 rounded-2xl overflow-hidden shadow-lg">
+                <Image src="/assets/aistudio/WhatsApp_Image_2026-40_AM_f8de48f5.jpeg" alt="Global Session" fill className="object-cover object-top" referrerPolicy="no-referrer" />
               </div>
-              <div className="relative h-64 rounded-2xl overflow-hidden">
-                <Image src="/WhatsApp Image 2026-56 at 8.19.00 AM.jpeg" alt="Collaborative Learning" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="relative h-80 rounded-2xl overflow-hidden shadow-lg bg-slate-100 dark:bg-slate-900">
+                <Image src="/assets/aistudio/WhatsApp_Image_2026-56_at_8.19.00_AM_a430338b.jpeg" alt="Collaborative Learning" fill className="object-contain" referrerPolicy="no-referrer" />
               </div>
-              <div className="relative h-64 rounded-2xl overflow-hidden">
-                <Image src="/WhatsApp Image 202406 at 8.18.59 AM.jpeg" alt="International Friends" fill className="object-cover" referrerPolicy="no-referrer" />
+              <div className="relative h-80 rounded-2xl overflow-hidden shadow-lg bg-black">
+                <Image src="/assets/aistudio/WhatsApp_Image_202406_at_8.18.59_AM_fb5cb62b.jpeg" alt="International Friends" fill className="object-contain" referrerPolicy="no-referrer" />
               </div>
             </div>
 

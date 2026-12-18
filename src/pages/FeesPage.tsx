@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CreditCard, ChevronDown, ChevronUp, Info, ShieldCheck, FileText, Maximize2, Download, Award } from 'lucide-react';
 import PdfViewer from '../components/PdfViewer';
 
+const SESSION_2027_28_PDF = '/assets/aistudio/Managing_Committee_Approved_School_Fee_Structure_27c543c6.pdf';
+
 const FeesPage = ({ data }: { data: AppData }) => {
   const [activePdf, setActivePdf] = useState<string | null>(null);
 
@@ -79,8 +81,19 @@ const FeesPage = ({ data }: { data: AppData }) => {
     <Layout data={data}>
       <section className="pt-12 pb-40 bg-school-paper min-h-screen">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-24">
-           <div className="inline-flex items-center gap-3 px-6 py-2 bg-school-gold/10 text-school-gold rounded-full text-[10px] font-black uppercase tracking-widest mb-8">
-             Session 2026-27
+           <div className="inline-flex flex-wrap items-center justify-center gap-3 mb-8">
+             <div className="inline-flex items-center gap-3 px-6 py-2 bg-school-gold/10 text-school-gold rounded-full text-[10px] font-black uppercase tracking-widest">
+               Session 2026-27
+             </div>
+             <a
+               href={SESSION_2027_28_PDF}
+               target="_blank"
+               rel="noopener noreferrer"
+               className="inline-flex items-center gap-2 px-6 py-2 bg-school-navy text-school-gold rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-school-gold hover:text-school-navy transition-all shadow-md"
+             >
+               <FileText size={13} />
+               Session 2027-28
+             </a>
            </div>
            <h2 className="text-7xl font-serif font-black text-school-ink mb-8">Financial <span className="text-school-gold italic">Blueprints.</span></h2>
            <p className="text-xl text-school-ink/40 font-light max-w-2xl mx-auto">Managing Committee Approved Fee Structure for the current academic session.</p>
@@ -121,7 +134,7 @@ const FeesPage = ({ data }: { data: AppData }) => {
                 
                 <div className="aspect-[16/10] w-full bg-school-navy rounded-[40px] overflow-hidden shadow-2xl border border-school-ink/10 relative group">
                   <iframe 
-                    src={`https://docs.google.com/viewer?url=${encodeURIComponent(pdfUrl)}&embedded=true`} 
+                    src={pdfUrl.startsWith('/') ? pdfUrl : `https://docs.google.com/viewer?url=${encodeURIComponent(pdfUrl)}&embedded=true`} 
                     className="w-full h-full border-none bg-white"
                     title="Integrated Fee PDF"
                   />

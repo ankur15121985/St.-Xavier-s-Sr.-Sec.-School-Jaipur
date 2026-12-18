@@ -19,8 +19,13 @@ export const SupabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [loading, setLoading] = useState(true);
   const [configLoaded, setConfigLoaded] = useState(false);
 
-  // Fetch dynamic Supabase configuration from server on mount
+  // Fetch dynamic Supabase configuration from server on mount only if not already configured
   useEffect(() => {
+    if (!getIsSupabasePlaceholder()) {
+      setConfigLoaded(true);
+      return;
+    }
+
     const loadConfig = async () => {
       try {
         const res = await fetch('/api/supabase-config');

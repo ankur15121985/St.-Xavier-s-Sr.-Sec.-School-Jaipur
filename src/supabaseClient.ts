@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 const cleanSupabaseUrl = (url?: string): string => {
   if (!url) return '';
@@ -50,12 +50,44 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !isValidUrl(SUPABASE_URL)) {
 
 export let isSupabasePlaceholder = !SUPABASE_URL || !SUPABASE_ANON_KEY || !isValidUrl(SUPABASE_URL) || SUPABASE_URL.includes('placeholder-project-id') || safeUrl.includes('placeholder-project-id');
 
-let activeClient = createClient(safeUrl, safeKey);
+const globalForSupabase = globalThis as unknown as {
+  __supabaseClient?: SupabaseClient<any>;
+  __supabaseConfigKey?: string;
+};
+
+const createSingletonClient = (url: string, key: string, placeholder: boolean) => {
+  const configKey = `${url}|${key}`;
+  if (!placeholder && typeof window !== 'undefined' && globalForSupabase.__supabaseClient && globalForSupabase.__supabaseConfigKey === configKey) {
+    return globalForSupabase.__supabaseClient;
+  }
+
+  const client = createClient(url, key, placeholder ? {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  } : undefined);
+
+  if (!placeholder && typeof window !== 'undefined') {
+    globalForSupabase.__supabaseClient = client;
+    globalForSupabase.__supabaseConfigKey = configKey;
+  }
+  return client;
+};
+
+let activeClient = createSingletonClient(safeUrl, safeKey, isSupabasePlaceholder);
 
 export function initializeSupabase(url: string, key: string) {
   const cleanedUrl = cleanSupabaseUrl(url);
   if (cleanedUrl && key && !cleanedUrl.includes('placeholder-project-id') && isValidUrl(cleanedUrl)) {
-    activeClient = createClient(cleanedUrl, key);
+    const configKey = `${cleanedUrl}|${key}`;
+    if (!isSupabasePlaceholder && globalForSupabase.__supabaseConfigKey === configKey && globalForSupabase.__supabaseClient) {
+      activeClient = globalForSupabase.__supabaseClient;
+      return;
+    }
+
+    activeClient = createSingletonClient(cleanedUrl, key, false);
     isSupabasePlaceholder = false;
     SUPABASE_URL = cleanedUrl;
     SUPABASE_ANON_KEY = key;
